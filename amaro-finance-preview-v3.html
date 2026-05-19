@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amaro Finance — Preview Completo v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --az:#0066FF;--azl:#3385FF;--azd:#0047CC;
+    --em:#00C896;--eml:#00E0A8;
+    --go:#F5B800;--gol:#FFD033;
+    --dk:#080C18;--dk2:#0D1120;--dk3:#141926;--dk4:#1E2738;
+    --sf:#151C2E;--sf2:#1C253A;
+    --tp:#EEF2FF;--ts:#7A8EAD;--tm:#3D4F69;
+    --bd:#1F2D47;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--dk);color:var(--tp);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;}
+  .gt{background:linear-gradient(135deg,#5BA4FF,#00E0A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .gc{background:var(--sf);border:1px solid var(--bd);border-radius:18px;backdrop-filter:blur(16px);}
+  .ga{box-shadow:0 0 40px rgba(0,102,255,0.2);}
+  .ge{box-shadow:0 0 40px rgba(0,200,150,0.2);}
+  .mesh{background:radial-gradient(ellipse 70% 50% at 15% 15%,rgba(0,102,255,0.13) 0%,transparent 70%),radial-gradient(ellipse 60% 50% at 85% 85%,rgba(0,200,150,0.10) 0%,transparent 70%),var(--dk);}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;}
+  .ba{background:rgba(0,102,255,0.15);color:#3385FF;border:1px solid rgba(0,102,255,0.3);}
+  .be{background:rgba(0,200,150,0.15);color:#00C896;border:1px solid rgba(0,200,150,0.3);}
+  .bg{background:rgba(245,184,0,0.15);color:#FFD033;border:1px solid rgba(245,184,0,0.3);}
+
+  /* Layout */
+  .page{display:none;}
+  .page.active{display:block;}
+  #nav{position:fixed;top:0;left:220px;right:0;z-index:50;background:rgba(8,12,24,0.92);border-bottom:1px solid var(--bd);backdrop-filter:blur(20px);}
+  #nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;}
+
+  /* Sidebar */
+  #sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:var(--dk2);border-right:1px solid var(--bd);display:flex;flex-direction:column;z-index:60;}
+  .sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .sb-logo-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--az),var(--em));display:flex;align-items:center;justify-content:center;padding:3px;flex-shrink:0;}
+  .sb-logo-icon svg{width:26px;height:26px;}
+  .sb-user{padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;}
+  .sb-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--az),var(--em));display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:14px;color:white;flex-shrink:0;}
+  .sb-nav{flex:1;padding:8px 0;overflow-y:auto;}
+  .sb-link{display:flex;align-items:center;gap:10px;padding:10px 16px;text-decoration:none;color:var(--ts);font-size:13px;border-left:3px solid transparent;transition:all 0.15s;cursor:pointer;}
+  .sb-link:hover,.sb-link.active{color:var(--azl);background:rgba(0,102,255,0.09);border-left-color:var(--az);}
+  .sb-link.active{font-weight:600;font-family:'Sora';}
+  .content{margin-left:220px;padding:70px 28px 48px;}
+  .content-inner{max-width:1000px;}
+
+  /* Buttons */
+  .btn{padding:11px 22px;border-radius:12px;border:none;cursor:pointer;font-family:'Sora';font-weight:700;font-size:14px;transition:all 0.2s;}
+  .btn-p{background:linear-gradient(135deg,#1A6FFF,var(--azd));color:white;box-shadow:0 6px 20px rgba(0,102,255,0.3);}
+  .btn-g{background:transparent;color:var(--ts);border:1px solid var(--bd);}
+
+  /* Grid */
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+  .g4{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+
+  /* Plan cards */
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .plan-card{padding:26px 20px;border-radius:20px;background:var(--sf);border:1px solid var(--bd);position:relative;}
+  .plan-card.highlight{border-color:var(--az);box-shadow:0 0 50px rgba(0,102,255,0.2);}
+
+  /* Bar */
+  .bar-wrap{height:7px;border-radius:4px;background:var(--dk4);overflow:hidden;margin-top:6px;}
+  .bar-fill{height:100%;border-radius:4px;transition:width 0.8s ease;}
+
+  /* Table */
+  .tbl{width:100%;border-collapse:collapse;}
+  .tbl th{background:var(--dk3);padding:10px 14px;font-size:12px;color:var(--ts);font-weight:600;text-align:left;}
+  .tbl td{padding:12px 14px;border-bottom:1px solid var(--bd);font-size:13px;}
+  .tbl tr:last-child td{border-bottom:none;}
+
+  /* Sections */
+  .section-title{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ts);margin-bottom:10px;}
+
+  /* Chat */
+  .chat-msg{max-width:82%;padding:11px 15px;border-radius:14px;font-size:13px;line-height:1.55;margin-bottom:10px;}
+  .chat-user{background:linear-gradient(135deg,var(--az),var(--azd));color:white;margin-left:auto;}
+  .chat-ai{background:var(--dk4);color:var(--tp);}
+
+  /* Input */
+  .inp{background:var(--dk4);border:1.5px solid var(--bd);border-radius:12px;padding:12px 16px;color:var(--tp);font-size:14px;font-family:'DM Sans';width:100%;outline:none;}
+  .inp:focus{border-color:var(--az);}
+
+  /* Tabs */
+  .tab-bar{display:flex;gap:6px;margin-bottom:8px;}
+  .tab{padding:9px 20px;border-radius:11px;border:none;cursor:pointer;font-family:'Sora';font-weight:600;font-size:13px;transition:all 0.2s;background:var(--sf);color:var(--ts);}
+  .tab.active{background:linear-gradient(135deg,#1A6FFF,var(--azd));color:white;box-shadow:0 4px 14px rgba(0,102,255,0.3);}
+
+  /* Page menu */
+  #page-menu{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;background:var(--dk3);border-bottom:1px solid var(--bd);}
+  #page-menu button{padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:var(--sf2);color:var(--ts);transition:all 0.2s;}
+  #page-menu button:hover,#page-menu button.active{background:var(--az);color:white;}
+
+  /* Number highlight */
+  .num{font-family:'Sora';font-weight:800;}
+
+  /* Category pill */
+  .cat-pill{display:flex;align-items:center;gap:8px;padding:10px 13px;background:var(--sf);border:1px solid var(--bd);border-radius:11px;}
+
+  /* LOGO SVG inline */
+  .logo-svg-sm{width:26px;height:26px;}
+  .logo-svg-md{width:44px;height:44px;}
+  .logo-svg-lg{width:72px;height:72px;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sb-logo" onclick="showPage('landing')">
+    <div class="sb-logo-icon">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0066FF"/><stop offset="100%" stop-color="#00C896"/>
+          </linearGradient>
+          <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="100%" stop-color="#B8F0E0" stop-opacity="0.85"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="26" fill="url(#lg1)"/>
+        <rect x="6" y="6" width="108" height="108" rx="21" fill="none" stroke="white" stroke-opacity="0.12" stroke-width="1"/>
+        <rect x="22" y="72" width="11" height="26" rx="3" fill="url(#lg2)" opacity="0.6"/>
+        <rect x="36" y="60" width="11" height="38" rx="3" fill="url(#lg2)" opacity="0.7"/>
+        <rect x="50" y="48" width="11" height="50" rx="3" fill="url(#lg2)" opacity="0.85"/>
+        <rect x="64" y="36" width="11" height="62" rx="3" fill="url(#lg2)" opacity="0.95"/>
+        <path d="M69.5 22 L62 33 L67 33 L67 38 L72 38 L72 33 L77 33 Z" fill="white" opacity="0.95"/>
+        <path d="M82 58 L92 82 M82 58 L72 82 M76 72 L88 72" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      </svg>
+    </div>
+    <span style="font-family:'Sora';font-weight:700;font-size:16px;color:var(--tp)">Amaro <span class="gt">Finance</span></span>
+  </div>
+  <div class="sb-user">
+    <div class="sb-av">J</div>
+    <div>
+      <div style="font-family:'Sora';font-weight:600;font-size:13px">João</div>
+      <div style="font-size:10px;font-weight:700;color:var(--az);text-transform:uppercase;letter-spacing:0.06em">Plano Smart</div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <a class="sb-link active" onclick="showPage('dashboard')">📊 Visão Geral</a>
+    <a class="sb-link" onclick="showPage('transacoes')">💳 Transações</a>
+    <a class="sb-link" onclick="showPage('setorial')">🏷️ Análise Setorial</a>
+    <a class="sb-link" onclick="showPage('ia')">🤖 Amaro AI</a>
+    <a class="sb-link" onclick="showPage('investimentos')">📈 Investimentos</a>
+    <a class="sb-link" onclick="showPage('openfinance')">🔗 Open Finance</a>
+    <a class="sb-link" onclick="showPage('configuracoes')">⚙️ Configurações</a>
+  </nav>
+  <div style="padding:14px;border-top:1px solid var(--bd)">
+    <button onclick="showPage('landing')" style="width:100%;padding:9px;border-radius:10px;background:transparent;border:1px solid var(--bd);color:var(--ts);font-size:13px;cursor:pointer;">Ver Landing Page</button>
+  </div>
+</div>
+
+<!-- TOP NAV (for non-dashboard pages) -->
+<div id="nav" style="display:none">
+  <div id="nav-inner">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--az),var(--em));padding:3px;display:flex;align-items:center;justify-content:center">
+        <svg class="logo-svg-sm" viewBox="0 0 120 120" fill="none"><rect width="120" height="120" rx="26" fill="rgba(255,255,255,0.15)"/><rect x="22" y="72" width="11" height="26" rx="3" fill="white" opacity="0.7"/><rect x="36" y="60" width="11" height="38" rx="3" fill="white" opacity="0.8"/><rect x="50" y="48" width="11" height="50" rx="3" fill="white" opacity="0.9"/><rect x="64" y="36" width="11" height="62" rx="3" fill="white"/><path d="M69.5 22 L62 33 L67 33 L67 38 L72 38 L72 33 L77 33 Z" fill="white"/><path d="M82 58 L92 82 M82 58 L72 82 M76 72 L88 72" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span style="font-family:'Sora';font-weight:700;font-size:18px">Amaro <span class="gt">Finance</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <span style="color:var(--ts);font-size:14px;cursor:pointer" onclick="showPage('landing')">Início</span>
+      <span style="color:var(--ts);font-size:14px;cursor:pointer" onclick="showPage('planos')">Planos</span>
+      <span style="color:var(--ts);font-size:14px;cursor:pointer" onclick="showPage('login')">Entrar</span>
+      <button class="btn btn-p" style="padding:9px 20px;font-size:13px" onclick="showPage('cadastro')">Começar grátis</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE MENU -->
+<div id="page-menu" style="position:fixed;bottom:0;left:0;right:0;z-index:70;display:flex;justify-content:center;gap:4px;padding:8px;background:rgba(8,12,24,0.95);border-top:1px solid var(--bd)">
+  <button onclick="showPage('landing')" class="active">🏠 Landing</button>
+  <button onclick="showPage('login')">🔐 Login</button>
+  <button onclick="showPage('cadastro')">📝 Cadastro</button>
+  <button onclick="showPage('planos')">💳 Planos</button>
+  <button onclick="showPage('dashboard')">📊 Dashboard</button>
+  <button onclick="showPage('transacoes')">💸 Transações</button>
+  <button onclick="showPage('setorial')">🏷️ Setorial</button>
+  <button onclick="showPage('ia')">🤖 Amaro AI</button>
+  <button onclick="showPage('investimentos')">📈 Invest.</button>
+  <button onclick="showPage('openfinance')">🔗 OpenFin</button>
+  <button onclick="showPage('configuracoes')">⚙️ Config</button>
+  <button onclick="showPage('plano-negocio')">📋 Plano Neg.</button>
+</div>
+
+<!-- ═══════════════════════════════════════════ LANDING ═══ -->
+<div id="p-landing" class="page active mesh" style="padding-bottom:80px">
+  <nav style="background:rgba(8,12,24,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:50;padding:0 28px">
+    <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--az),var(--em));padding:3px;display:flex;align-items:center;justify-content:center">
+          <svg class="logo-svg-sm" viewBox="0 0 120 120" fill="none"><rect width="120" height="120" rx="26" fill="rgba(255,255,255,0.1)"/><rect x="22" y="72" width="11" height="26" rx="3" fill="white" opacity="0.7"/><rect x="36" y="60" width="11" height="38" rx="3" fill="white" opacity="0.8"/><rect x="50" y="48" width="11" height="50" rx="3" fill="white" opacity="0.9"/><rect x="64" y="36" width="11" height="62" rx="3" fill="white"/><path d="M69.5 22 L62 33 L67 33 L67 38 L72 38 L72 33 L77 33 Z" fill="white"/><path d="M82 58 L92 82 M82 58 L72 82 M76 72 L88 72" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span style="font-family:'Sora';font-weight:700;font-size:18px">Amaro <span class="gt">Finance</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px">
+        <span style="color:var(--ts);font-size:14px">Funcionalidades</span>
+        <span style="color:var(--ts);font-size:14px;cursor:pointer" onclick="showPage('planos')">Planos</span>
+        <span style="color:var(--ts);font-size:14px;cursor:pointer" onclick="showPage('login')">Entrar</span>
+        <button class="btn btn-p" style="padding:9px 20px;font-size:13px" onclick="showPage('cadastro')">Começar grátis</button>
+      </div>
+    </div>
+  </nav>
+
+  <div style="max-width:1100px;margin:0 auto;padding:80px 24px 60px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,102,255,0.1);border:1px solid rgba(0,102,255,0.25);border-radius:999px;padding:6px 16px;margin-bottom:28px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--em);display:inline-block"></span>
+      <span style="font-size:11px;font-weight:700;color:var(--azl);letter-spacing:0.07em;text-transform:uppercase">Open Finance + IA Financeira Pessoal</span>
+    </div>
+    <h1 style="font-size:60px;font-weight:800;line-height:1.08;margin-bottom:22px">
+      Sua vida financeira,<br><span class="gt">inteligente</span> de verdade
+    </h1>
+    <p style="font-size:18px;color:var(--ts);line-height:1.65;max-width:580px;margin:0 auto 44px">
+      Controle de gastos por setor, análise de investimentos com IA e planos personalizados para crescimento patrimonial.
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-p" style="padding:16px 38px;font-size:16px;box-shadow:0 10px 36px rgba(0,102,255,0.38)" onclick="showPage('cadastro')">Começar grátis agora →</button>
+      <button class="btn btn-g" style="padding:16px 38px;font-size:16px" onclick="showPage('planos')">Ver planos</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="gc" style="padding:22px 18px;text-align:center"><div class="num gt" style="font-size:30px;margin-bottom:4px">R$ 0</div><div style="font-size:13px;font-weight:600;margin-bottom:2px">Para começar</div><div style="font-size:11px;color:var(--ts)">Plano grátis</div></div>
+    <div class="gc" style="padding:22px 18px;text-align:center"><div class="num gt" style="font-size:30px;margin-bottom:4px">8+</div><div style="font-size:13px;font-weight:600;margin-bottom:2px">Setores analisados</div><div style="font-size:11px;color:var(--ts)">+ categorias próprias</div></div>
+    <div class="gc" style="padding:22px 18px;text-align:center"><div class="num gt" style="font-size:30px;margin-bottom:4px">BCB</div><div style="font-size:13px;font-weight:600;margin-bottom:2px">Open Finance oficial</div><div style="font-size:11px;color:var(--ts)">Banco Central do Brasil</div></div>
+    <div class="gc" style="padding:22px 18px;text-align:center"><div class="num gt" style="font-size:30px;margin-bottom:4px">IA</div><div style="font-size:13px;font-weight:600;margin-bottom:2px">Consultora 24/7</div><div style="font-size:11px;color:var(--ts)">Análise personalizada</div></div>
+  </div>
+
+  <!-- Plans preview -->
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px 80px">
+    <h2 style="text-align:center;font-size:36px;font-weight:800;margin-bottom:12px">Planos para cada <span class="gt">momento</span></h2>
+    <p style="text-align:center;color:var(--ts);margin-bottom:40px;font-size:16px">Comece grátis. Evolua quando quiser.</p>
+    <div class="plan-grid">
+      <!-- Free -->
+      <div class="plan-card">
+        <div style="font-family:'Sora';font-size:17px;font-weight:700;margin-bottom:8px">Grátis</div>
+        <div style="font-family:'Sora';font-size:28px;font-weight:800;color:#8896B3;margin-bottom:20px">Grátis</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px">
+          <div style="font-size:13px;color:var(--ts)">✓ Controle manual</div>
+          <div style="font-size:13px;color:var(--ts)">✓ 5 categorias</div>
+          <div style="font-size:13px;color:var(--ts)">✓ 10 consultas IA/mês</div>
+          <div style="font-size:13px;color:var(--tm)">✗ Open Finance</div>
+        </div>
+        <button class="btn btn-g" style="width:100%;font-size:13px" onclick="showPage('cadastro')">Começar grátis</button>
+      </div>
+      <!-- Smart -->
+      <div class="plan-card highlight">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1A6FFF,var(--azd));color:white;padding:4px 14px;border-radius:999px;font-size:10px;font-weight:700;font-family:'Sora';letter-spacing:0.07em;white-space:nowrap">MAIS POPULAR</div>
+        <div style="font-family:'Sora';font-size:17px;font-weight:700;margin-bottom:8px">Smart</div>
+        <div style="margin-bottom:20px"><span style="font-size:13px;color:var(--ts)">R$ </span><span style="font-family:'Sora';font-size:32px;font-weight:800;color:var(--az)">19,90</span><span style="font-size:12px;color:var(--ts)">/mês</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px">
+          <div style="font-size:13px;color:var(--ts)">✓ 1 conta Open Finance</div>
+          <div style="font-size:13px;color:var(--ts)">✓ IA ilimitada</div>
+          <div style="font-size:13px;color:var(--ts)">✓ Setorial avançado</div>
+          <div style="font-size:13px;color:var(--ts)">✓ Categorias próprias</div>
+        </div>
+        <button class="btn btn-p" style="width:100%;font-size:13px" onclick="showPage('cadastro')">Assinar Smart</button>
+      </div>
+      <!-- Pro -->
+      <div class="plan-card">
+        <div style="font-family:'Sora';font-size:17px;font-weight:700;margin-bottom:8px">Pro</div>
+        <div style="margin-bottom:20px"><span style="font-size:13px;color:var(--ts)">R$ </span><span style="font-family:'Sora';font-size:32px;font-weight:800;color:var(--em)">34,90</span><span style="font-size:12px;color:var(--ts)">/mês</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px">
+          <div style="font-size:13px;color:var(--ts)">✓ Open Finance ilimitado</div>
+          <div style="font-size:13px;color:var(--ts)">✓ Análise de investimentos</div>
+          <div style="font-size:13px;color:var(--ts)">✓ Score detalhado</div>
+          <div style="font-size:13px;color:var(--ts)">✓ Exportação PDF</div>
+        </div>
+        <button style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#00C896CC,#00C896);color:white;font-family:'Sora';font-weight:700;font-size:13px;cursor:pointer" onclick="showPage('cadastro')">Assinar Pro</button>
+      </div>
+      <!-- Família -->
+      <div class="plan-card">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#F5B800CC,#F5B800);color:#111;padding:4px 14px;border-radius:999px;font-size:10px;font-weight:700;font-family:'Sora';letter-spacing:0.07em;white-space:nowrap">ATÉ 5 USUÁRIOS</div>
+        <div style="font-family:'Sora';font-size:17px;font-weight:700;margin-bottom:8px">Família</div>
+        <div style="margin-bottom:20px"><span style="font-size:13px;color:var(--ts)">R$ </span><span style="font-family:'Sora';font-size:32px;font-weight:800;color:var(--go)">39,90</span><span style="font-size:12px;color:var(--ts)">/mês</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px">
+          <div style="font-size:13px;color:var(--ts)">✓ Tudo do Pro</div>
+          <div style="font-size:13px;color:var(--ts)">✓ Até 5 perfis</div>
+          <div style="font-size:13px;color:var(--ts)">✓ Dashboard familiar</div>
+          <div style="font-size:13px;color:var(--ts)">✓ Suporte prioritário</div>
+        </div>
+        <button style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#F5B800CC,#F5B800);color:#111;font-family:'Sora';font-weight:700;font-size:13px;cursor:pointer" onclick="showPage('cadastro')">Assinar Família</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ LOGIN ═══ -->
+<div id="p-login" class="page" style="min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden;background:var(--dk)">
+  <!-- Watermark logo -->
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+    <svg style="width:500px;height:500px;opacity:0.04" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="120" height="120" rx="26" fill="url(#lg1b)"/>
+      <defs><linearGradient id="lg1b" x1="0" y1="0" x2="120" y2="120"><stop offset="0%" stop-color="#0066FF"/><stop offset="100%" stop-color="#00C896"/></linearGradient></defs>
+      <rect x="22" y="72" width="11" height="26" rx="3" fill="white" opacity="0.7"/>
+      <rect x="36" y="60" width="11" height="38" rx="3" fill="white" opacity="0.8"/>
+      <rect x="50" y="48" width="11" height="50" rx="3" fill="white" opacity="0.9"/>
+      <rect x="64" y="36" width="11" height="62" rx="3" fill="white"/>
+      <path d="M69.5 22 L62 33 L67 33 L67 38 L72 38 L72 33 L77 33 Z" fill="white"/>
+      <path d="M82 58 L92 82 M82 58 L72 82 M76 72 L88 72" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 20% 20%,rgba(0,102,255,0.12) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 80%,rgba(0,200,150,0.10) 0%,transparent 60%)"></div>
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px"></div>
+
+  <div style="width:100%;max-width:420px;position:relative;z-index:1">
+    <div style="text-align:center;margin-bottom:34px">
+      <div style="width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--az),var(--em));display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 32px rgba(0,102,255,0.4),0 0 0 1px rgba(255,255,255,0.08);padding:6px">
+        <svg viewBox="0 0 120 120" fill="none" style="width:56px;height:56px">
+          <rect x="22" y="72" width="11" height="26" rx="3" fill="white" opacity="0.7"/>
+          <rect x="36" y="60" width="11" height="38" rx="3" fill="white" opacity="0.8"/>
+          <rect x="50" y="48" width="11" height="50" rx="3" fill="white" opacity="0.9"/>
+          <rect x="64" y="36" width="11" height="62" rx="3" fill="white"/>
+          <path d="M69.5 22 L62 33 L67 33 L67 38 L72 38 L72 33 L77 33 Z" fill="white"/>
+          <path d="M82 58 L92 82 M82 58 L72 82 M76 72 L88 72" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div style="font-family:'Sora';font-weight:800;font-size:22px">Amaro <span class="gt">Finance</span></div>
+      <p style="color:var(--ts);font-size:14px;margin-top:6px">Bem-vindo de volta</p>
+    </div>
+    <div class="gc" style="padding:34px 30px;box-shadow:0 24px 80px rgba(0,0,0,0.4)">
+      <h2 style="font-size:20px;font-weight:700;text-align:center;margin-bottom:26px">Entrar na sua conta</h2>
+      <div style="margin-bottom:15px"><label style="display:block;font-size:11px;font-weight:600;color:var(--ts);margin-bottom:6px;letter-spacing:0.05em;text-transform:uppercase">E-mail</label><input class="inp" placeholder="seu@email.com"></div>
+      <div style="margin-bottom:24px"><label style="display:block;font-size:11px;font-weight:600;color:var(--ts);margin-bottom:6px;letter-spacing:0.05em;text-transform:uppercase">Senha</label><input class="inp" type="password" placeholder="••••••••"></div>
+      <button class="btn btn-p" style="width:100%;padding:14px;font-size:15px" onclick="showPage('dashboard')">Entrar →</button>
+      <div style="margin:22px 0;border-top:1px solid var(--bd)"></div>
+      <p style="text-align:center;font-size:14px;color:var(--ts)">Não tem conta? <span style="color:var(--azl);font-weight:600;cursor:pointer" onclick="showPage('cadastro')">Criar conta grátis</span></p>
+    </div>
+    <p style="text-align:center;margin-top:18px;font-size:12px;color:var(--tm)">© 2026 Amaro Finance · Dados protegidos e criptografados</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ CADASTRO ═══ -->
+<div id="p-cadastro" class="page mesh" style="min-height:100vh;padding:60px 24px 80px">
+  <div style="max-width:520px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:30px">
+      <div style="font-family:'Sora';font-weight:800;font-size:22px;margin-bottom:4px">Amaro <span class="gt">Finance</span></div>
+      <p style="color:var(--ts);font-size:14px">Crie sua conta gratuitamente</p>
+    </div>
+    <div class="gc" style="padding:32px 28px">
+      <h2 style="font-size:20px;font-weight:700;margin-bottom:24px">Criar conta</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+        <div><label style="display:block;font-size:11px;font-weight:600;color:var(--ts);margin-bottom:6px">NOME COMPLETO</label><input class="inp" placeholder="Seu nome"></div>
+        <div><label style="display:block;font-size:11px;font-weight:600;color:var(--ts);margin-bottom:6px">CPF</label><input class="inp" placeholder="000.000.000-00"></div>
+        <div style="grid-column:1/-1"><label style="display:block;font-size:11px;font-weight:600;color:var(--ts);margin-bottom:6px">E-MAIL</label><input class="inp" placeholder="seu@email.com"></div>
+        <div><label style="display:block;font-size:11px;font-weight:600;color:var(--ts);margin-bottom:6px">SENHA</label><input class="inp" type="password" placeholder="Mínimo 8 caracteres"></div>
+        <div><label style="display:block;font-size:11px;font-weight:600;color:var(--ts);margin-bottom:6px">CONFIRMAR SENHA</label><input class="inp" type="password" placeholder="Repita a senha"></div>
+      </div>
+      <div style="margin-bottom:22px">
+        <label style="display:block;font-size:11px;font-weight:600;color:var(--ts);margin-bottom:10px">ESCOLHA SEU PLANO</label>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--bd);cursor:pointer;background:var(--sf)">
+            <input type="radio" name="plan" value="free"> <span style="flex:1"><span style="font-weight:600">Grátis</span> — sem Open Finance</span> <span style="color:#8896B3;font-weight:700">R$ 0</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--az);cursor:pointer;background:rgba(0,102,255,0.07)">
+            <input type="radio" name="plan" value="smart" checked> <span style="flex:1"><span style="font-weight:600;color:var(--azl)">Smart ⭐</span> — 1 conta Open Finance + IA ilimitada</span> <span style="color:var(--az);font-weight:700">R$ 19,90</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--bd);cursor:pointer;background:var(--sf)">
+            <input type="radio" name="plan" value="pro"> <span style="flex:1"><span style="font-weight:600;color:var(--em)">Pro</span> — Open Finance ilimitado + análise de investimentos (1 CPF)</span> <span style="color:var(--em);font-weight:700">R$ 34,90</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--bd);cursor:pointer;background:var(--sf)">
+            
+          </label>
+        </div>
+      </div>
+      <button class="btn btn-p" style="width:100%;padding:14px;font-size:15px" onclick="showPage('dashboard')">Criar minha conta →</button>
+      <p style="text-align:center;margin-top:18px;font-size:14px;color:var(--ts)">Já tem conta? <span style="color:var(--azl);font-weight:600;cursor:pointer" onclick="showPage('login')">Entrar</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ DASHBOARD ═══ -->
+<div id="p-dashboard" class="page" style="display:none">
+  <div class="content"><div class="content-inner">
+    <div style="margin-bottom:28px">
+      <h1 style="font-size:24px;font-weight:800;margin-bottom:4px">Olá, João 👋</h1>
+      <p style="color:var(--ts);font-size:14px">Aqui está um resumo da sua vida financeira hoje.</p>
+    </div>
+    <div class="g3" style="margin-bottom:24px">
+      <div class="gc" style="padding:22px"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><span style="font-size:12px;color:var(--ts)">Saldo atual</span><span style="font-size:20px">💰</span></div><div class="num" style="font-size:26px;color:var(--em)">R$ 3.240,00</div></div>
+      <div class="gc" style="padding:22px"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><span style="font-size:12px;color:var(--ts)">Receitas (mês)</span><span style="font-size:20px">📥</span></div><div class="num" style="font-size:26px;color:var(--az)">R$ 7.200,00</div></div>
+      <div class="gc" style="padding:22px"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><span style="font-size:12px;color:var(--ts)">Gastos (mês)</span><span style="font-size:20px">📤</span></div><div class="num" style="font-size:26px;color:#FF6B6B">R$ 3.960,00</div></div>
+    </div>
+    <div class="g2" style="margin-bottom:20px">
+      <div class="gc" style="padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><h2 style="font-size:15px;font-weight:700">Top Categorias</h2><span style="font-size:12px;color:var(--azl);cursor:pointer" onclick="showPage('setorial')">Ver tudo →</span></div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>🍽️ Alimentação</span><span style="font-weight:600">R$ 1.280</span></div><div class="bar-wrap"><div class="bar-fill" style="width:32%;background:#FF6B6B"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>🏠 Moradia</span><span style="font-weight:600">R$ 1.120</span></div><div class="bar-wrap"><div class="bar-fill" style="width:28%;background:#45B7D1"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>🚗 Transporte</span><span style="font-weight:600">R$ 720</span></div><div class="bar-wrap"><div class="bar-fill" style="width:18%;background:#4ECDC4"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>🎮 Lazer</span><span style="font-weight:600">R$ 480</span></div><div class="bar-wrap"><div class="bar-fill" style="width:12%;background:#DDA0DD"></div></div></div>
+        </div>
+      </div>
+      <div class="gc" style="padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><h2 style="font-size:15px;font-weight:700">Últimas Transações</h2><span style="font-size:12px;color:var(--azl);cursor:pointer" onclick="showPage('transacoes')">Ver todas →</span></div>
+        <div style="display:flex;flex-direction:column;gap:1px">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)"><span style="font-size:18px">🍕</span><div style="flex:1"><div style="font-size:13px;font-weight:500">Pizza do Dia</div><div style="font-size:11px;color:var(--tm)">Alimentação · 03/05</div></div><span style="font-family:'Sora';font-weight:700;font-size:14px;color:#FF6B6B">-R$42,00</span></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)"><span style="font-size:18px">💰</span><div style="flex:1"><div style="font-size:13px;font-weight:500">Salário</div><div style="font-size:11px;color:var(--tm)">Salário · 01/05</div></div><span style="font-family:'Sora';font-weight:700;font-size:14px;color:#00C896">+R$7.200,00</span></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)"><span style="font-size:18px">⛽</span><div style="flex:1"><div style="font-size:13px;font-weight:500">Posto Shell</div><div style="font-size:11px;color:var(--tm)">Transporte · 02/05</div></div><span style="font-family:'Sora';font-weight:700;font-size:14px;color:#FF6B6B">-R$180,00</span></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0"><span style="font-size:18px">📱</span><div style="flex:1"><div style="font-size:13px;font-weight:500">Netflix</div><div style="font-size:11px;color:var(--tm)">Lazer · 01/05</div></div><span style="font-family:'Sora';font-weight:700;font-size:14px;color:#FF6B6B">-R$55,90</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+      <div onclick="showPage('transacoes')" class="gc" style="padding:18px;text-align:center;cursor:pointer;transition:border-color 0.2s"><div style="font-size:26px;margin-bottom:8px">➕</div><div style="font-size:12px;font-weight:600;color:var(--az)">Adicionar<br>Transação</div></div>
+      <div onclick="showPage('ia')" class="gc" style="padding:18px;text-align:center;cursor:pointer"><div style="font-size:26px;margin-bottom:8px">🤖</div><div style="font-size:12px;font-weight:600;color:var(--em)">Consultar<br>Amaro AI</div></div>
+      <div onclick="showPage('setorial')" class="gc" style="padding:18px;text-align:center;cursor:pointer"><div style="font-size:26px;margin-bottom:8px">📊</div><div style="font-size:12px;font-weight:600;color:var(--go)">Análise<br>Setorial</div></div>
+      <div onclick="showPage('investimentos')" class="gc" style="padding:18px;text-align:center;cursor:pointer"><div style="font-size:26px;margin-bottom:8px">📈</div><div style="font-size:12px;font-weight:600;color:#DDA0DD">Analisar<br>Investimentos</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ TRANSAÇÕES ═══ -->
+<div id="p-transacoes" class="page" style="display:none">
+  <div class="content"><div class="content-inner" style="max-width:900px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+      <div><h1 style="font-size:24px;font-weight:800">Transações</h1><p style="color:var(--ts);font-size:14px;margin-top:4px">Gerencie receitas e despesas</p></div>
+      <button class="btn btn-p">+ Nova transação</button>
+    </div>
+    <div class="g3" style="margin-bottom:22px">
+      <div class="gc" style="padding:18px"><div style="font-size:12px;color:var(--ts);margin-bottom:6px">Receitas</div><div class="num" style="font-size:22px;color:var(--em)">R$ 7.200,00</div></div>
+      <div class="gc" style="padding:18px"><div style="font-size:12px;color:var(--ts);margin-bottom:6px">Despesas</div><div class="num" style="font-size:22px;color:#FF6B6B">R$ 3.960,00</div></div>
+      <div class="gc" style="padding:18px"><div style="font-size:12px;color:var(--ts);margin-bottom:6px">Saldo</div><div class="num" style="font-size:22px;color:var(--em)">R$ 3.240,00</div></div>
+    </div>
+    <div class="gc">
+      <table class="tbl">
+        <thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Pizza do Dia</td><td><span style="font-size:11px;background:rgba(255,107,107,0.15);color:#FF8080;padding:3px 9px;border-radius:999px;font-weight:600">🍕 Alimentação</span></td><td style="color:var(--ts)">03/05</td><td style="font-family:'Sora';font-weight:700;color:#FF6B6B">-R$ 42,00</td><td style="color:var(--tm);cursor:pointer">🗑</td></tr>
+          <tr><td>Salário</td><td><span style="font-size:11px;background:rgba(0,102,255,0.15);color:var(--azl);padding:3px 9px;border-radius:999px;font-weight:600">💰 Salário</span></td><td style="color:var(--ts)">01/05</td><td style="font-family:'Sora';font-weight:700;color:var(--em)">+R$ 7.200,00</td><td style="color:var(--tm);cursor:pointer">🗑</td></tr>
+          <tr><td>Posto Shell</td><td><span style="font-size:11px;background:rgba(78,205,196,0.15);color:#4ECDC4;padding:3px 9px;border-radius:999px;font-weight:600">⛽ Transporte</span></td><td style="color:var(--ts)">02/05</td><td style="font-family:'Sora';font-weight:700;color:#FF6B6B">-R$ 180,00</td><td style="color:var(--tm);cursor:pointer">🗑</td></tr>
+          <tr><td>Netflix</td><td><span style="font-size:11px;background:rgba(221,160,221,0.15);color:#DDA0DD;padding:3px 9px;border-radius:999px;font-weight:600">🎮 Lazer</span></td><td style="color:var(--ts)">01/05</td><td style="font-family:'Sora';font-weight:700;color:#FF6B6B">-R$ 55,90</td><td style="color:var(--tm);cursor:pointer">🗑</td></tr>
+          <tr><td>🐕 Veterinário Rex</td><td><span style="font-size:11px;background:rgba(245,184,0,0.15);color:#FFD033;padding:3px 9px;border-radius:999px;font-weight:600">🐕 Pet (personalizado)</span></td><td style="color:var(--ts)">30/04</td><td style="font-family:'Sora';font-weight:700;color:#FF6B6B">-R$ 280,00</td><td style="color:var(--tm);cursor:pointer">🗑</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:14px;padding:14px 18px;background:rgba(0,200,150,0.07);border:1px solid rgba(0,200,150,0.2);border-radius:12px;font-size:13px;color:var(--ts)">
+      ✨ <strong style="color:var(--em)">Novo!</strong> Você pode criar categorias personalizadas como "🐕 Pet" em <span style="color:var(--azl);cursor:pointer" onclick="showPage('configuracoes')">Configurações → Categorias</span>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SETORIAL ═══ -->
+<div id="p-setorial" class="page" style="display:none">
+  <div class="content"><div class="content-inner" style="max-width:1000px">
+    <div style="margin-bottom:26px">
+      <h1 style="font-size:24px;font-weight:800;margin-bottom:4px">Análise Setorial</h1>
+      <p style="color:var(--ts);font-size:14px">Compare seus gastos com os percentuais ideais</p>
+    </div>
+    <div class="gc ga" style="padding:26px;margin-bottom:20px">
+      <h2 style="font-size:15px;font-weight:700;margin-bottom:20px">Distribuição de Gastos — Maio 2026</h2>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>🍽️ Alimentação</span><div style="display:flex;gap:12px"><span style="color:#FF6B6B;font-weight:700">32% real</span><span style="color:var(--tm)">vs 25% ideal</span><span style="font-weight:600">R$ 1.280</span></div></div><div class="bar-wrap"><div class="bar-fill" style="width:32%;background:#FF6B6B"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>🏠 Moradia</span><div style="display:flex;gap:12px"><span style="color:#45B7D1;font-weight:700">28% real</span><span style="color:var(--em)">≈ 30% ideal ✓</span><span style="font-weight:600">R$ 1.120</span></div></div><div class="bar-wrap"><div class="bar-fill" style="width:28%;background:#45B7D1"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>🚗 Transporte</span><div style="display:flex;gap:12px"><span style="color:#4ECDC4;font-weight:700">18% real</span><span style="color:#FF8080">vs 10% ideal ⚠️</span><span style="font-weight:600">R$ 720</span></div></div><div class="bar-wrap"><div class="bar-fill" style="width:18%;background:#4ECDC4"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>🎮 Lazer</span><div style="display:flex;gap:12px"><span style="color:#DDA0DD;font-weight:700">12% real</span><span style="color:var(--em)">≈ 10% ideal ✓</span><span style="font-weight:600">R$ 480</span></div></div><div class="bar-wrap"><div class="bar-fill" style="width:12%;background:#DDA0DD"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>📚 Educação</span><div style="display:flex;gap:12px"><span style="color:#FFEAA7;font-weight:700">10% real</span><span style="color:var(--em)">≈ 5% ideal ✓</span><span style="font-weight:600">R$ 400</span></div></div><div class="bar-wrap"><div class="bar-fill" style="width:10%;background:#FFEAA7"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>🐕 Pet (personalizado)</span><div style="display:flex;gap:12px"><span style="color:#F5B800;font-weight:700">7% real</span><span style="color:var(--ts)">categoria criada por você</span><span style="font-weight:600">R$ 280</span></div></div><div class="bar-wrap"><div class="bar-fill" style="width:7%;background:#F5B800"></div></div></div>
+      </div>
+      <div style="margin-top:18px;padding:14px 18px;background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.2);border-radius:12px;font-size:13px">
+        ⚠️ <strong style="color:#FF8080">Transporte acima do ideal</strong> — Você gasta 8% a mais do que o recomendado. <span style="color:var(--azl);cursor:pointer" onclick="showPage('ia')">Pedir análise à Amaro AI →</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ IA ═══ -->
+<div id="p-ia" class="page" style="display:none">
+  <div class="content"><div class="content-inner">
+    <div style="margin-bottom:24px">
+      <h1 style="font-size:24px;font-weight:800;margin-bottom:4px">Amaro AI</h1>
+      <p style="color:var(--ts);font-size:14px">Sua consultora financeira pessoal com IA</p>
+    </div>
+    <div class="gc ge" style="padding:0;overflow:hidden;margin-bottom:20px">
+      <div style="padding:18px 22px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px">
+        <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--az),var(--em));display:flex;align-items:center;justify-content:center;font-size:16px">🤖</div>
+        <div><div style="font-family:'Sora';font-weight:600;font-size:14px">Amaro AI</div><div style="font-size:11px;color:var(--em)">● Online</div></div>
+      </div>
+      <div style="padding:22px;display:flex;flex-direction:column;gap:0;min-height:300px">
+        <div class="chat-msg chat-ai">Olá! Sou a <strong>Amaro AI</strong>, sua consultora financeira pessoal. Analisei seus dados financeiros de maio. Como posso te ajudar hoje?</div>
+        <div style="display:flex;justify-content:flex-end"><div class="chat-msg chat-user">Por que meu transporte está tão alto?</div></div>
+        <div class="chat-msg chat-ai">Analisei seus gastos de transporte em maio. Você gastou <strong>R$ 720 (18%)</strong> — acima do ideal de 10%.<br><br>📍 <strong>Principais gastos:</strong> Uber R$320 + Gasolina R$400<br><br>💡 <strong>Sugestão:</strong> Considere usar transporte público 3x/semana para as rotas mais longas. Isso pode economizar ~R$200/mês, que você poderia destinar para investimentos.</div>
+        <div style="display:flex;justify-content:flex-end"><div class="chat-msg chat-user">Crie um plano para eu economizar R$ 500/mês</div></div>
+        <div class="chat-msg chat-ai">Com base no seu perfil, aqui está seu <strong>Plano Amaro de Economia:</strong><br><br>🔴 <strong>Transporte:</strong> Reduzir R$200 (Uber → ônibus 3x/sem)<br>🟡 <strong>Alimentação:</strong> Reduzir R$150 (2 refeições em casa/semana a mais)<br>🟢 <strong>Lazer:</strong> Reduzir R$150 (renegociar planos de streaming)<br><br>✅ Total: <strong>R$ 500/mês</strong> | Em 12 meses: <strong>R$ 6.000</strong></div>
+      </div>
+      <div style="padding:16px 22px;border-top:1px solid var(--bd);display:flex;gap:10px">
+        <input class="inp" placeholder="Faça uma pergunta financeira...">
+        <button class="btn btn-p" style="padding:11px 20px;white-space:nowrap">Enviar →</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span style="cursor:pointer" class="badge ba">Analise meus gastos</span>
+      <span style="cursor:pointer" class="badge be">Como economizar?</span>
+      <span style="cursor:pointer" class="badge bg">Meta de reserva</span>
+      <span style="cursor:pointer" class="badge ba">Simular crescimento patrimonial</span>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ INVESTIMENTOS ═══ -->
+<div id="p-investimentos" class="page" style="display:none">
+  <div class="content"><div class="content-inner">
+    <div style="margin-bottom:24px">
+      <h1 style="font-size:24px;font-weight:800;margin-bottom:4px">Análise de Investimentos</h1>
+      <p style="color:var(--ts);font-size:14px">Análise fundamentada com IA — você decide, não nós.</p>
+    </div>
+    <div class="g2">
+      <div class="gc" style="padding:22px">
+        <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">Buscar ativo</h2>
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <input class="inp" placeholder="Ex: MXRF11, PETR4, Tesouro IPCA..." style="flex:1">
+          <button class="btn btn-p" style="padding:11px 18px">Analisar</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="badge ba" style="cursor:pointer">Ações</span>
+          <span class="badge be" style="cursor:pointer">FIIs</span>
+          <span class="badge bg" style="cursor:pointer">Renda Fixa Pré</span>
+          <span class="badge ba" style="cursor:pointer">Renda Fixa Pós</span>
+        </div>
+      </div>
+      <div class="gc ga" style="padding:22px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+          <div style="font-family:'Sora';font-weight:800;font-size:17px">MXRF11</div>
+          <span class="badge be">FII</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px">
+          <div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--em) 0%,var(--em) 78%,var(--dk4) 78%);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:14px">78</div>
+          <div><div style="font-size:12px;color:var(--ts)">Score Amaro</div><div style="font-family:'Sora';font-weight:800;font-size:22px;color:var(--em)">78/100</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1px">
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px"><span style="color:var(--ts)">DY anualizado</span><span style="font-weight:700;color:var(--go)">11,4%</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px"><span style="color:var(--ts)">P/VP</span><span style="font-weight:700;color:#45B7D1">0,94</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px"><span style="color:var(--ts)">Liquidez</span><span style="font-weight:700;color:var(--em)">Alta</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px"><span style="color:var(--ts)">Risco</span><span style="font-weight:700;color:#FF9A3C">Médio</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;font-size:13px"><span style="color:var(--ts)">Cotação</span><span style="font-weight:700;color:var(--tp)">R$ 9,87</span></div>
+        </div>
+        <div style="margin-top:14px;padding:13px;background:rgba(0,200,150,0.08);border-radius:12px;border:1px solid rgba(0,200,150,0.2);font-size:12px;color:var(--ts);line-height:1.55">
+          <strong style="color:var(--em)">Análise Amaro:</strong> Fundo com histórico consistente de distribuição e gestão ativa diversificada. Ponto de atenção: taxa de inadimplência levemente acima da média (2,1%). Boa relação DY/P/VP.
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--tm);text-align:center">Esta é uma análise informativa, não uma recomendação de investimento.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ OPEN FINANCE ═══ -->
+<div id="p-openfinance" class="page" style="display:none">
+  <div class="content"><div class="content-inner">
+    <div style="margin-bottom:24px">
+      <h1 style="font-size:24px;font-weight:800;margin-bottom:4px">Open Finance</h1>
+      <p style="color:var(--ts);font-size:14px">Conecte suas contas bancárias com segurança</p>
+    </div>
+    <div class="gc" style="padding:22px;margin-bottom:20px">
+      <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">Bancos Conectados</h2>
+      <div style="display:flex;align-items:center;gap:14px;padding:14px;border:1px solid rgba(0,200,150,0.25);border-radius:13px;background:rgba(0,200,150,0.06);margin-bottom:12px">
+        <div style="width:42px;height:42px;background:#0066CC;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px">🏦</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:14px">Nubank</div><div style="font-size:12px;color:var(--ts)">Conta Principal · Conectado há 12 dias</div></div>
+        <span class="badge be">✓ Ativo</span>
+      </div>
+      <button class="btn btn-p" style="font-size:13px">+ Adicionar banco</button>
+      <div style="margin-top:12px;padding:10px 14px;background:rgba(0,102,255,0.07);border-radius:10px;font-size:12px;color:var(--ts)">
+        <strong style="color:var(--azl)">Plano Smart:</strong> 1 conta conectada. Upgrade para o <span style="color:var(--em);font-weight:600;cursor:pointer" onclick="showPage('planos')">Plano Pro (R$ 34,90) →</span> para Open Finance ilimitado.
+      </div>
+    </div>
+    <div class="gc" style="padding:22px">
+      <h2 style="font-size:15px;font-weight:700;margin-bottom:14px">Sincronização</h2>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px"><span style="color:var(--ts)">Última sincronização</span><span style="font-weight:600">Há 2 horas</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px"><span style="color:var(--ts)">Transações importadas</span><span style="font-weight:600;color:var(--em)">47 este mês</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:13px"><span style="color:var(--ts)">Segurança</span><span style="font-weight:600;color:var(--em)">🔒 Criptografia ponta-a-ponta</span></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ CONFIGURAÇÕES ═══ -->
+<div id="p-configuracoes" class="page" style="display:none">
+  <div class="content"><div class="content-inner" style="max-width:680px">
+    <h1 style="font-size:24px;font-weight:800;margin-bottom:4px">Configurações</h1>
+    <p style="color:var(--ts);font-size:14px;margin-bottom:28px">Gerencie sua conta e preferências</p>
+
+    <div class="gc" style="padding:24px;margin-bottom:18px">
+      <h2 style="font-size:15px;font-weight:700;margin-bottom:18px">Perfil</h2>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--az),var(--em));display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:22px;color:white">J</div>
+        <div><div style="font-family:'Sora';font-weight:700;font-size:16px">João Silva</div><div style="color:var(--ts);font-size:13px">joao@email.com</div><div style="color:var(--tm);font-size:12px;margin-top:2px">CPF: 123.456.789-00</div></div>
+      </div>
+    </div>
+
+    <div class="gc" style="padding:24px;margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><h2 style="font-size:15px;font-weight:700;margin-bottom:6px">Plano atual</h2>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="padding:4px 14px;border-radius:999px;background:rgba(0,102,255,0.15);color:var(--az);font-family:'Sora';font-weight:700;font-size:14px;border:1px solid rgba(0,102,255,0.3)">Smart</span>
+            <span style="color:var(--ts);font-size:14px">R$ 19,90/mês</span>
+          </div>
+        </div>
+        <button class="btn btn-p" style="font-size:13px" onclick="showPage('planos')">Mudar plano</button>
+      </div>
+    </div>
+
+    <div class="gc" style="padding:24px;margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div>
+          <h2 style="font-size:15px;font-weight:700;margin-bottom:3px">Categorias personalizadas</h2>
+          <p style="color:var(--ts);font-size:13px">Crie categorias próprias para organizar seus gastos</p>
+        </div>
+        <button class="btn btn-p" style="font-size:13px">+ Nova</button>
+      </div>
+      <!-- Custom category form preview -->
+      <div style="background:var(--dk4);border-radius:14px;padding:18px;margin-bottom:16px;border:1px solid rgba(0,102,255,0.18)">
+        <div style="font-size:12px;color:var(--ts);margin-bottom:8px;font-weight:600">CRIAR NOVA CATEGORIA</div>
+        <input class="inp" placeholder="Ex: Pet, Viagens, Streaming..." style="margin-bottom:12px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+          <span style="font-size:13px;color:var(--ts);margin-right:4px">Ícone:</span>
+          <span style="cursor:pointer;font-size:20px;border:1px solid var(--bd);border-radius:8px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center">🐕</span>
+          <span style="cursor:pointer;font-size:20px;border:1px solid var(--bd);border-radius:8px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center">✈️</span>
+          <span style="cursor:pointer;font-size:20px;border:1px solid var(--bd);border-radius:8px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center">🎵</span>
+          <span style="cursor:pointer;font-size:20px;border:1px solid var(--bd);border-radius:8px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center">💊</span>
+          <span style="cursor:pointer;font-size:20px;border:2px solid var(--az);border-radius:8px;background:rgba(0,102,255,0.15);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center">⚽</span>
+        </div>
+        <button class="btn btn-p" style="font-size:13px">Criar categoria</button>
+      </div>
+      <!-- Existing custom categories -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd)">
+          <div style="width:35px;height:35px;border-radius:9px;background:rgba(245,184,0,0.15);display:flex;align-items:center;justify-content:center;font-size:18px">🐕</div>
+          <span style="flex:1;font-weight:500;font-size:14px">Pet</span>
+          <div style="width:13px;height:13px;border-radius:50%;background:#F5B800"></div>
+          <button style="background:none;border:none;cursor:pointer;color:var(--tm);font-size:16px;padding:4px 8px">🗑</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0">
+          <div style="width:35px;height:35px;border-radius:9px;background:rgba(135,206,235,0.15);display:flex;align-items:center;justify-content:center;font-size:18px">✈️</div>
+          <span style="flex:1;font-weight:500;font-size:14px">Viagens</span>
+          <div style="width:13px;height:13px;border-radius:50%;background:#87CEEB"></div>
+          <button style="background:none;border:none;cursor:pointer;color:var(--tm);font-size:16px;padding:4px 8px">🗑</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gc" style="padding:24px;border:1px solid rgba(255,107,107,0.2)">
+      <h2 style="font-size:15px;font-weight:700;margin-bottom:14px;color:#FF8080">Zona de perigo</h2>
+      <button style="padding:10px 22px;border-radius:11px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);color:#FF8080;font-family:'Sora';font-weight:600;font-size:14px;cursor:pointer">Sair da conta</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PLANOS ═══ -->
+<div id="p-planos" class="page mesh" style="padding:60px 24px 80px">
+  <div style="max-width:1100px;margin:0 auto">
+    <h1 style="text-align:center;font-size:40px;font-weight:800;margin-bottom:12px">Planos para cada <span class="gt">momento</span></h1>
+    <p style="text-align:center;color:var(--ts);font-size:17px;margin-bottom:50px">Comece grátis. Evolua quando quiser.</p>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div style="font-family:'Sora';font-size:18px;font-weight:700;margin-bottom:8px;color:#8896B3">Grátis</div>
+        <div style="font-family:'Sora';font-size:32px;font-weight:800;color:#8896B3;margin-bottom:22px">R$ 0</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ts);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px">Inclui</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;font-size:13px">
+          <div>✓ <span style="color:var(--ts)">Controle manual de gastos</span></div>
+          <div>✓ <span style="color:var(--ts)">5 categorias básicas</span></div>
+          <div>✓ <span style="color:var(--ts)">10 consultas IA/mês</span></div>
+          <div>✓ <span style="color:var(--ts)">Relatórios mensais</span></div>
+          <div style="color:var(--tm)">✗ Open Finance</div>
+          <div style="color:var(--tm)">✗ Categorias personalizadas</div>
+        </div>
+        <button class="btn btn-g" style="width:100%" onclick="showPage('cadastro')">Começar grátis</button>
+      </div>
+      <div class="plan-card highlight">
+        <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1A6FFF,var(--azd));color:white;padding:4px 16px;border-radius:999px;font-size:10px;font-weight:700;font-family:'Sora';white-space:nowrap;letter-spacing:0.07em">MAIS POPULAR</div>
+        <div style="font-family:'Sora';font-size:18px;font-weight:700;margin-bottom:8px">Smart</div>
+        <div style="margin-bottom:22px"><span style="font-size:14px;color:var(--ts)">R$ </span><span style="font-family:'Sora';font-size:34px;font-weight:800;color:var(--az)">19,90</span><span style="font-size:13px;color:var(--ts)">/mês</span></div>
+        <div style="font-size:11px;font-weight:700;color:var(--ts);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px">Inclui</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;font-size:13px">
+          <div>✓ <strong style="color:var(--azl)">1 conta Open Finance</strong></div>
+          <div>✓ <span style="color:var(--ts)">Consultas IA ilimitadas</span></div>
+          <div>✓ <span style="color:var(--ts)">Análise setorial avançada</span></div>
+          <div>✓ <strong style="color:var(--azl)">Categorias personalizadas</strong></div>
+          <div>✓ <span style="color:var(--ts)">Planos de controle com IA</span></div>
+          <div>✓ <span style="color:var(--ts)">Alertas inteligentes</span></div>
+        </div>
+        <button class="btn btn-p" style="width:100%" onclick="showPage('cadastro')">Assinar Smart</button>
+      </div>
+      <div class="plan-card" style="border-color:rgba(0,200,150,0.3)">
+        <div style="font-family:'Sora';font-size:18px;font-weight:700;margin-bottom:8px;color:var(--em)">Pro</div>
+        <div style="margin-bottom:22px"><span style="font-size:14px;color:var(--ts)">R$ </span><span style="font-family:'Sora';font-size:34px;font-weight:800;color:var(--em)">34,90</span><span style="font-size:13px;color:var(--ts)">/mês</span></div>
+        <div style="font-size:11px;font-weight:700;color:var(--ts);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px">Inclui</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;font-size:13px">
+          <div>✓ <strong style="color:var(--em)">Open Finance ilimitado</strong></div>
+          <div>✓ <span style="color:var(--ts)">Consultas IA ilimitadas</span></div>
+          <div>✓ <strong style="color:var(--em)">Análise de investimentos</strong></div>
+          <div>✓ <span style="color:var(--ts)">Score de investimento</span></div>
+          <div>✓ <span style="color:var(--ts)">Simulador patrimonial</span></div>
+          <div>✓ <span style="color:var(--ts)">Exportação PDF</span></div>
+        </div>
+        <button style="width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#00C896CC,#00C896);color:white;font-family:'Sora';font-weight:700;font-size:14px;cursor:pointer" onclick="showPage('cadastro')">Assinar Pro</button>
+      </div>
+      <div class="plan-card">
+        <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#F5B800CC,#F5B800);color:#111;padding:4px 16px;border-radius:999px;font-size:10px;font-weight:700;font-family:'Sora';white-space:nowrap;letter-spacing:0.07em">ATÉ 5 USUÁRIOS</div>
+        <div style="font-family:'Sora';font-size:18px;font-weight:700;margin-bottom:8px;color:var(--go)">Família</div>
+        <div style="margin-bottom:22px"><span style="font-size:14px;color:var(--ts)">R$ </span><span style="font-family:'Sora';font-size:34px;font-weight:800;color:var(--go)">39,90</span><span style="font-size:13px;color:var(--ts)">/mês</span></div>
+        <div style="font-size:11px;font-weight:700;color:var(--ts);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px">Inclui</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;font-size:13px">
+          <div>✓ <span style="color:var(--ts)">Tudo do plano Pro</span></div>
+          <div>✓ <strong style="color:var(--go)">Até 5 perfis de usuário</strong></div>
+          <div>✓ <span style="color:var(--ts)">Dashboard familiar</span></div>
+          <div>✓ <span style="color:var(--ts)">Metas compartilhadas</span></div>
+          <div>✓ <span style="color:var(--ts)">Open Finance por usuário</span></div>
+          <div>✓ <strong style="color:var(--go)">Suporte prioritário</strong></div>
+        </div>
+        <button style="width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#F5B800CC,#F5B800);color:#111;font-family:'Sora';font-weight:700;font-size:14px;cursor:pointer" onclick="showPage('cadastro')">Assinar Família</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PLANO DE NEGÓCIO ═══ -->
+<div id="p-plano-negocio" class="page mesh" style="padding:40px 24px 80px">
+  <div style="max-width:900px;margin:0 auto">
+    <div style="margin-bottom:36px">
+      <div class="badge ba" style="margin-bottom:14px">Documento Estratégico</div>
+      <h1 style="font-size:36px;font-weight:800;margin-bottom:8px">Plano de Ação <span class="gt">Amaro Finance</span></h1>
+      <p style="color:var(--ts);font-size:16px">Projeção financeira com custos de Open Finance · Quantos clientes você precisa?</p>
+    </div>
+
+    <!-- CUSTOS FIXOS -->
+    <div class="gc" style="padding:26px;margin-bottom:20px">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:20px;border-bottom:1px solid var(--bd);padding-bottom:12px">📊 Estrutura de Custos Mensais</h2>
+      <table class="tbl" style="width:100%">
+        <thead><tr><th>Item</th><th>Detalhes</th><th style="text-align:right">Custo/mês</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600">Open Finance (Pluggy)</td><td style="color:var(--ts)">~R$0,80 por conexão ativa (média 1,2 por usuário pago)</td><td style="text-align:right;font-weight:600;color:#FF6B6B">variável</td></tr>
+          <tr><td style="font-weight:600">Anthropic Claude API (IA)</td><td style="color:var(--ts)">Estimado ~R$0,40 por usuário ativo/mês</td><td style="text-align:right;font-weight:600;color:#FF6B6B">variável</td></tr>
+          <tr><td style="font-weight:600">Firebase / Hosting</td><td style="color:var(--ts)">Firestore + Auth + Hosting (Vercel grátis)</td><td style="text-align:right;font-weight:600;color:#FF6B6B">~R$ 200</td></tr>
+          <tr><td style="font-weight:600">Domínio + SSL</td><td style="color:var(--ts)">amarofinance.com.br + certificado</td><td style="text-align:right;font-weight:600;color:#FF6B6B">~R$ 50</td></tr>
+          <tr><td style="font-weight:600">Marketing Digital (inicial)</td><td style="color:var(--ts)">Google Ads + Meta Ads (fase inicial)</td><td style="text-align:right;font-weight:600;color:#FF6B6B">~R$ 800</td></tr>
+          <tr style="border-top:2px solid var(--bd)"><td style="font-weight:700">Custo fixo base</td><td style="color:var(--ts)">Sem contar variáveis</td><td style="text-align:right;font-weight:800;color:#FF6B6B">~R$ 1.050</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RECEITA POR PLANO -->
+    <div class="gc" style="padding:26px;margin-bottom:20px">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:20px;border-bottom:1px solid var(--bd);padding-bottom:12px">💰 Receita Média Ponderada por Usuário</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px">
+        <div style="text-align:center;padding:16px;background:var(--dk4);border-radius:14px">
+          <div style="font-size:11px;color:var(--ts);margin-bottom:4px;font-weight:600">GRÁTIS</div>
+          <div class="num" style="font-size:22px;color:#8896B3">R$ 0</div>
+          <div style="font-size:11px;color:var(--tm);margin-top:4px">Custo: ~R$0,40 IA</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(0,102,255,0.08);border-radius:14px;border:1px solid rgba(0,102,255,0.2)">
+          <div style="font-size:11px;color:var(--azl);margin-bottom:4px;font-weight:600">SMART</div>
+          <div class="num" style="font-size:22px;color:var(--az)">R$ 19,90</div>
+          <div style="font-size:11px;color:var(--tm);margin-top:4px">Custo: ~R$1,60</div>
+          <div style="font-size:11px;color:var(--em);font-weight:600">Margem: ~R$14,30</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(0,200,150,0.08);border-radius:14px;border:1px solid rgba(0,200,150,0.2)">
+          <div style="font-size:11px;color:var(--em);margin-bottom:4px;font-weight:600">PRO</div>
+          <div class="num" style="font-size:22px;color:var(--em)">R$ 34,90</div>
+          <div style="font-size:11px;color:var(--tm);margin-top:4px">Custo: ~R$2,40</div>
+          <div style="font-size:11px;color:var(--em);font-weight:600">Margem: ~R$22,50</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:rgba(245,184,0,0.08);border-radius:14px;border:1px solid rgba(245,184,0,0.2)">
+          <div style="font-size:11px;color:var(--go);margin-bottom:4px;font-weight:600">FAMÍLIA</div>
+          <div class="num" style="font-size:22px;color:var(--go)">—</div>
+          <div style="font-size:11px;color:var(--tm);margin-top:4px">Custo: ~R$6,00</div>
+          <div style="font-size:11px;color:var(--em);font-weight:600">Margem: ~R$33,90</div>
+        </div>
+      </div>
+      <div style="padding:14px;background:rgba(0,200,150,0.07);border-radius:12px;font-size:13px;color:var(--ts)">
+        📌 <strong style="color:var(--em)">Receita média ponderada estimada por usuário pago:</strong> R$ 18,50/mês (assumindo mix: 50% Smart, 35% Pro, 15% Família)
+      </div>
+    </div>
+
+    <!-- PONTO DE EQUILÍBRIO -->
+    <div class="gc ga" style="padding:26px;margin-bottom:20px">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:20px;border-bottom:1px solid var(--bd);padding-bottom:12px">⚖️ Ponto de Equilíbrio (Break-even)</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div>
+          <table class="tbl">
+            <thead><tr><th>Clientes pagos</th><th>Receita bruta</th><th>Custos totais</th><th>Resultado</th></tr></thead>
+            <tbody>
+              <tr><td>50</td><td>R$ 925</td><td style="color:#FF6B6B">~R$ 1.230</td><td style="color:#FF6B6B;font-weight:600">-R$ 305</td></tr>
+              <tr><td>80</td><td>R$ 1.480</td><td style="color:#FF6B6B">~R$ 1.368</td><td style="color:#FF9A3C;font-weight:600">+R$ 112</td></tr>
+              <tr style="background:rgba(0,200,150,0.08)"><td><strong>100</strong></td><td><strong>R$ 1.850</strong></td><td>~R$ 1.450</td><td style="color:var(--em);font-weight:700">+R$ 400 ✓</td></tr>
+              <tr><td>200</td><td>R$ 3.700</td><td>~R$ 1.850</td><td style="color:var(--em);font-weight:700">+R$ 1.850</td></tr>
+              <tr><td>500</td><td>R$ 9.250</td><td>~R$ 3.250</td><td style="color:var(--em);font-weight:700">+R$ 6.000</td></tr>
+              <tr><td>1.000</td><td>R$ 18.500</td><td>~R$ 5.500</td><td style="color:var(--em);font-weight:700">+R$ 13.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div style="padding:20px;background:var(--dk4);border-radius:14px;margin-bottom:14px">
+            <div style="font-size:12px;color:var(--ts);margin-bottom:6px;font-weight:600">BREAK-EVEN ESTIMADO</div>
+            <div class="num gt" style="font-size:40px">~80</div>
+            <div style="font-size:14px;color:var(--ts)">clientes pagantes por mês</div>
+          </div>
+          <div style="padding:16px;background:rgba(0,200,150,0.08);border-radius:12px;border:1px solid rgba(0,200,150,0.2);font-size:13px;line-height:1.6">
+            <strong style="color:var(--em)">Com 100 pagantes:</strong><br>
+            Lucro: ~R$ 400/mês<br>
+            Com crescimento de 20%/mês:<br>
+            6 meses → ~250 pagantes<br>
+            12 meses → ~620 pagantes<br>
+            <span style="color:var(--em);font-weight:600">Receita 12 meses: ~R$ 11.500/mês</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTRATÉGIA -->
+    <div class="gc" style="padding:26px;margin-bottom:20px">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:20px;border-bottom:1px solid var(--bd);padding-bottom:12px">🚀 Plano de Ação em 4 Fases</h2>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(0,102,255,0.15);border:1px solid rgba(0,102,255,0.3);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;color:var(--az);flex-shrink:0">1</div>
+          <div><div style="font-family:'Sora';font-weight:700;font-size:15px;margin-bottom:4px">Fase 1 — Lançamento (Meses 1-2)</div><div style="color:var(--ts);font-size:13px;line-height:1.6">Deploy no Vercel + Firebase configurado. Meta: 30-50 usuários beta (gratuitos). Foco em feedback e ajustes de UX. Custo: ~R$1.050/mês (investimento pessoal).</div></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(0,200,150,0.15);border:1px solid rgba(0,200,150,0.3);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;color:var(--em);flex-shrink:0">2</div>
+          <div><div style="font-family:'Sora';font-weight:700;font-size:15px;margin-bottom:4px">Fase 2 — Ativação (Meses 3-4)</div><div style="color:var(--ts);font-size:13px;line-height:1.6">Integrar Open Finance (Pluggy/Belvo). Ativar planos pagos. Meta: 80-100 pagantes. Break-even alcançado. Marketing: Instagram + TikTok Finance + referral.</div></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(245,184,0,0.15);border:1px solid rgba(245,184,0,0.3);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;color:var(--go);flex-shrink:0">3</div>
+          <div><div style="font-family:'Sora';font-weight:700;font-size:15px;margin-bottom:4px">Fase 3 — Crescimento (Meses 5-8)</div><div style="color:var(--ts);font-size:13px;line-height:1.6">Investir em ads (R$800-1.500/mês). SEO para termos financeiros. Parcerias com influenciadores de finanças. Meta: 250-400 pagantes.</div></div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(221,160,221,0.15);border:1px solid rgba(221,160,221,0.3);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;color:#DDA0DD;flex-shrink:0">4</div>
+          <div><div style="font-family:'Sora';font-weight:700;font-size:15px;margin-bottom:4px">Fase 4 — Escala (Meses 9-12)</div><div style="color:var(--ts);font-size:13px;line-height:1.6">App móvel nativo (React Native). 500-1.000 pagantes. Receita mensal: R$9.250 - R$18.500. Considerar captação ou reinvestimento.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIFERENCIAIS -->
+    <div class="gc" style="padding:26px">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">🏆 Diferenciais vs. Concorrentes</h2>
+      <table class="tbl">
+        <thead><tr><th>Funcionalidade</th><th>Amaro Finance</th><th>Mobills</th><th>Organizze</th><th>iDinheiro</th></tr></thead>
+        <tbody>
+          <tr><td>Análise Setorial com IA</td><td style="color:var(--em);font-weight:700">✓ Avançada</td><td style="color:var(--ts)">Básica</td><td style="color:var(--tm)">Não</td><td style="color:var(--ts)">Básica</td></tr>
+          <tr><td>IA Conselheira contextual</td><td style="color:var(--em);font-weight:700">✓ Claude API</td><td style="color:var(--tm)">Não</td><td style="color:var(--tm)">Não</td><td style="color:var(--tm)">Não</td></tr>
+          <tr><td>Análise de Investimentos</td><td style="color:var(--em);font-weight:700">✓ FIIs, Ações, RF</td><td style="color:var(--tm)">Não</td><td style="color:var(--tm)">Não</td><td style="color:var(--ts)">Parcial</td></tr>
+          <tr><td>Categorias personalizadas</td><td style="color:var(--em);font-weight:700">✓ Ilimitadas</td><td style="color:var(--ts)">Sim</td><td style="color:var(--ts)">Sim</td><td style="color:var(--ts)">Sim</td></tr>
+          <tr><td>Open Finance (BCB)</td><td style="color:var(--em);font-weight:700">✓ Sim</td><td style="color:var(--ts)">Sim</td><td style="color:var(--ts)">Sim</td><td style="color:var(--ts)">Sim</td></tr>
+          <tr><td>Preço inicial</td><td style="color:var(--em);font-weight:700">R$ 19,90</td><td style="color:var(--ts)">R$ 13,30</td><td style="color:var(--ts)">R$ 16,60</td><td style="color:var(--ts)">R$ 19,90</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:16px;padding:14px;background:rgba(0,102,255,0.08);border-radius:12px;font-size:13px;color:var(--ts);line-height:1.6">
+        💡 <strong style="color:var(--azl)">Posicionamento único:</strong> Nenhum concorrente combina IA conselheira contextual + análise de investimentos + controle setorial em uma única plataforma acessível. Esse é o gap que o Amaro Finance ocupa.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => {
+    p.style.display = 'none';
+    p.classList.remove('active');
+  });
+
+  const dashPages = ['dashboard','transacoes','setorial','ia','investimentos','openfinance','configuracoes'];
+  const isDash = dashPages.includes(id);
+  const isFullPage = ['login','cadastro'].includes(id);
+
+  document.getElementById('sidebar').style.display = isDash ? 'flex' : 'none';
+  document.getElementById('nav').style.display = (!isDash && !isFullPage && id !== 'plano-negocio') ? 'block' : 'none';
+
+  const page = document.getElementById('p-' + id);
+  if (page) {
+    page.style.display = (id === 'login' || id === 'cadastro') ? 'flex' : 'block';
+    page.classList.add('active');
+  }
+
+  // Update sidebar active links
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+  const activeLink = document.querySelector(`.sb-link[onclick*="${id}"]`);
+  if (activeLink) activeLink.classList.add('active');
+
+  // Update page menu buttons
+  document.querySelectorAll('#page-menu button').forEach(b => b.classList.remove('active'));
+  const activeBtn = [...document.querySelectorAll('#page-menu button')].find(b => b.getAttribute('onclick')?.includes(id));
+  if (activeBtn) activeBtn.classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+// Initialize mobile menu
+document.getElementById('mobile-menu-btn') && document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+  const sb = document.querySelector('.dashboard-sidebar');
+  if (sb) sb.classList.toggle('open');
+});
+</script>
+</body>
+</html>

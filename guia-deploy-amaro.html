@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Deploy — Amaro Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { --az:#0066FF; --em:#00C896; --go:#F5B800; --dk:#080C18; --sf:#151C2E; --bd:#1F2D47; --tp:#EEF2FF; --ts:#7A8EAD; --tm:#3D4F69; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--dk); color:var(--tp); font-family:'DM Sans',sans-serif; line-height:1.6; }
+  h1,h2,h3,h4 { font-family:'Sora',sans-serif; }
+  a { color:var(--az); }
+
+  .header { background:linear-gradient(135deg, rgba(0,102,255,0.15), rgba(0,200,150,0.1)); border-bottom:1px solid var(--bd); padding:40px 32px; text-align:center; }
+  .header h1 { font-size:32px; font-weight:800; margin-bottom:8px; }
+  .header p  { color:var(--ts); font-size:16px; }
+  .gt { background:linear-gradient(135deg,#5BA4FF,#00E0A8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+  .container { max-width:860px; margin:0 auto; padding:40px 28px 80px; }
+
+  /* Phase */
+  .phase { margin-bottom:48px; }
+  .phase-header { display:flex; align-items:center; gap:14px; margin-bottom:24px; padding-bottom:14px; border-bottom:1px solid var(--bd); }
+  .phase-num { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Sora'; font-weight:800; font-size:18px; color:white; flex-shrink:0; }
+  .phase-title { font-size:22px; font-weight:700; }
+  .phase-sub   { font-size:13px; color:var(--ts); margin-top:2px; }
+
+  /* Step */
+  .step { display:flex; gap:16px; margin-bottom:22px; }
+  .step-num { width:28px; height:28px; border-radius:50%; border:2px solid var(--bd); display:flex; align-items:center; justify-content:center; font-family:'Sora'; font-weight:700; font-size:13px; color:var(--ts); flex-shrink:0; margin-top:1px; }
+  .step-body { flex:1; }
+  .step-body h4 { font-size:15px; font-weight:700; margin-bottom:6px; color:var(--tp); }
+  .step-body p  { font-size:14px; color:var(--ts); margin-bottom:8px; }
+
+  /* Code block */
+  pre { background:#0A0F1E; border:1px solid var(--bd); border-radius:12px; padding:16px 18px; font-family:'DM Mono',monospace; font-size:13px; color:#E2E8FF; overflow-x:auto; margin:10px 0; }
+  code { font-family:'DM Mono',monospace; font-size:12px; background:#0A0F1E; padding:2px 7px; border-radius:5px; color:#7EC8E3; border:1px solid var(--bd); }
+
+  /* Alert box */
+  .alert { padding:14px 18px; border-radius:12px; margin:12px 0; font-size:14px; }
+  .alert-blue  { background:rgba(0,102,255,0.1);  border:1px solid rgba(0,102,255,0.3);  color:#90B8FF; }
+  .alert-green { background:rgba(0,200,150,0.1);  border:1px solid rgba(0,200,150,0.3);  color:#5EEEC4; }
+  .alert-gold  { background:rgba(245,184,0,0.1);  border:1px solid rgba(245,184,0,0.3);  color:#FFD97D; }
+  .alert-red   { background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);color:#FFB3B3; }
+
+  /* Table */
+  .env-table { width:100%; border-collapse:collapse; margin:12px 0; }
+  .env-table th { background:#0A0F1E; padding:10px 14px; font-size:12px; color:var(--ts); font-weight:600; text-align:left; border-bottom:1px solid var(--bd); }
+  .env-table td { padding:10px 14px; border-bottom:1px solid var(--bd); font-size:13px; }
+  .env-table td:first-child { font-family:'DM Mono',monospace; font-size:12px; color:#7EC8E3; }
+  .env-table td:last-child  { color:var(--ts); }
+
+  /* Checklist */
+  .checklist { list-style:none; }
+  .checklist li { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid var(--bd); font-size:14px; color:var(--ts); }
+  .checklist li::before { content:'☐'; font-size:16px; color:var(--az); flex-shrink:0; margin-top:-1px; }
+
+  /* Img placeholder */
+  .img-hint { background:rgba(255,255,255,0.02); border:1px dashed var(--bd); border-radius:12px; padding:20px; text-align:center; font-size:13px; color:var(--tm); margin:10px 0; }
+
+  /* Progress */
+  .progress { display:flex; gap:0; margin-bottom:40px; }
+  .prog-step { flex:1; text-align:center; }
+  .prog-dot  { width:12px; height:12px; border-radius:50%; background:var(--bd); margin:0 auto 6px; position:relative; }
+  .prog-line { height:2px; background:var(--bd); flex:1; margin-top:5px; }
+  .prog-label{ font-size:11px; color:var(--tm); }
+
+  .section-divider { height:1px; background:var(--bd); margin:40px 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🚀 Amaro <span class="gt">Finance</span> — Guia de Deploy</h1>
+  <p>Do zero ao site no ar — passo a passo completo</p>
+</div>
+
+<div class="container">
+
+  <!-- CHECKLIST OVERVIEW -->
+  <div style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:24px 26px;margin-bottom:40px">
+    <h2 style="font-size:17px;margin-bottom:16px">📋 Visão geral — o que você vai fazer</h2>
+    <ul class="checklist">
+      <li>Instalar Node.js e Git no computador</li>
+      <li>Criar projeto no Firebase (banco de dados + login)</li>
+      <li>Extrair e configurar o projeto Amaro Finance</li>
+      <li>Testar o site localmente no seu computador</li>
+      <li>Subir o código para o GitHub</li>
+      <li>Fazer o deploy no Vercel (site público na internet)</li>
+    </ul>
+    <div class="alert alert-blue" style="margin-top:16px">
+      ⏱️ <strong>Tempo estimado:</strong> 30–50 minutos para quem está fazendo pela primeira vez.
+    </div>
+  </div>
+
+  <!-- FASE 1 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:linear-gradient(135deg,#1A6FFF,#0047CC)">1</div>
+      <div><div class="phase-title">Preparar o computador</div><div class="phase-sub">Instalar Node.js e Git — só precisa fazer uma vez</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Instalar o Node.js</h4>
+        <p>O Node.js é necessário para rodar o projeto. Acesse <strong>nodejs.org</strong> e clique no botão verde <strong>"LTS"</strong> (versão recomendada). Baixe e instale normalmente (Next → Next → Finish).</p>
+        <p>Para confirmar que foi instalado, abra o <strong>Terminal</strong> (Mac/Linux) ou <strong>Prompt de Comando</strong> (Windows) e digite:</p>
+        <pre>node -v</pre>
+        <p>Deve aparecer algo como <code>v20.x.x</code> ✅</p>
+        <div class="alert alert-blue">
+          💡 <strong>Windows:</strong> Pressione <code>Win + R</code>, digite <code>cmd</code> e pressione Enter para abrir o Prompt de Comando.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Instalar o Git</h4>
+        <p>O Git é usado para enviar o código ao GitHub. Acesse <strong>git-scm.com</strong>, baixe e instale (pode clicar "Next" em todas as opções).</p>
+        <p>Para confirmar:</p>
+        <pre>git --version</pre>
+        <p>Deve aparecer <code>git version 2.x.x</code> ✅</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:linear-gradient(135deg,#F5B800,#E0A200)">2</div>
+      <div><div class="phase-title">Configurar o Firebase</div><div class="phase-sub">Banco de dados e autenticação gratuitos do Google</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Criar o projeto no Firebase</h4>
+        <p>Acesse <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> e faça login com sua conta Google.</p>
+        <ol style="padding-left:18px;color:var(--ts);font-size:14px;display:flex;flex-direction:column;gap:6px">
+          <li>Clique em <strong style="color:var(--tp)">"Criar um projeto"</strong></li>
+          <li>Nome do projeto: <code>amaro-finance</code></li>
+          <li>Desative o Google Analytics (opcional)</li>
+          <li>Clique em <strong style="color:var(--tp)">"Criar projeto"</strong> → aguarde → <strong style="color:var(--tp)">"Continuar"</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Ativar o Login por E-mail</h4>
+        <ol style="padding-left:18px;color:var(--ts);font-size:14px;display:flex;flex-direction:column;gap:6px">
+          <li>No menu esquerdo, clique em <strong style="color:var(--tp)">"Authentication"</strong></li>
+          <li>Clique em <strong style="color:var(--tp)">"Vamos começar"</strong></li>
+          <li>Clique em <strong style="color:var(--tp)">"E-mail/senha"</strong></li>
+          <li>Ative o primeiro toggle → <strong style="color:var(--tp)">"Salvar"</strong> ✅</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Criar o banco de dados Firestore</h4>
+        <ol style="padding-left:18px;color:var(--ts);font-size:14px;display:flex;flex-direction:column;gap:6px">
+          <li>No menu esquerdo, clique em <strong style="color:var(--tp)">"Firestore Database"</strong></li>
+          <li>Clique em <strong style="color:var(--tp)">"Criar banco de dados"</strong></li>
+          <li>Selecione <strong style="color:var(--tp)">"Iniciar no modo de produção"</strong> → "Próximo"</li>
+          <li>Localização: <strong style="color:var(--tp)">southamerica-east1 (São Paulo)</strong> → "Ativar"</li>
+          <li>Aguarde criar ✅</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Configurar as Regras de Segurança</h4>
+        <p>Ainda no Firestore, clique na aba <strong>"Regras"</strong>. Apague tudo e cole o código abaixo:</p>
+        <pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == userId;
+    }
+    match /transactions/{docId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.userId;
+    }
+  }
+}</pre>
+        <p>Clique em <strong>"Publicar"</strong> ✅</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <h4>Pegar as credenciais do Firebase ⭐ IMPORTANTE</h4>
+        <p>Você vai precisar dessas informações para conectar o projeto.</p>
+        <ol style="padding-left:18px;color:var(--ts);font-size:14px;display:flex;flex-direction:column;gap:6px">
+          <li>No menu esquerdo, clique na <strong style="color:var(--tp)">engrenagem ⚙️</strong> → "Configurações do projeto"</li>
+          <li>Role até <strong style="color:var(--tp)">"Seus aplicativos"</strong></li>
+          <li>Clique no ícone <strong style="color:var(--tp)">&lt;/&gt;</strong> (Web)</li>
+          <li>Apelido do app: <code>amaro-finance-web</code> → "Registrar app"</li>
+          <li>Vai aparecer um bloco de código com suas credenciais. <strong style="color:var(--tp)">Copie e guarde bem!</strong></li>
+        </ol>
+        <div class="alert alert-gold">
+          🔑 Você vai ver algo assim — anote cada valor:
+        </div>
+        <pre>const firebaseConfig = {
+  apiKey: "AIzaSy...",               ← NEXT_PUBLIC_FIREBASE_API_KEY
+  authDomain: "amaro-xxx.firebaseapp.com", ← NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+  projectId: "amaro-finance-xxx",    ← NEXT_PUBLIC_FIREBASE_PROJECT_ID
+  storageBucket: "amaro-xxx.appspot.com",  ← NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+  messagingSenderId: "12345678",     ← NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+  appId: "1:12345:web:abc123"        ← NEXT_PUBLIC_FIREBASE_APP_ID
+};</pre>
+        <p>Clique em <strong>"Continuar no console"</strong> ✅</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:linear-gradient(135deg,#00C896,#009E78)">3</div>
+      <div><div class="phase-title">Configurar o projeto</div><div class="phase-sub">Extrair, instalar e testar no seu computador</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-body">
+        <h4>Extrair o arquivo do projeto</h4>
+        <p>Baixe e extraia o arquivo <code>amaro-finance-v3.tar.gz</code> que foi gerado.</p>
+        <div class="alert alert-blue">
+          <strong>Windows:</strong> Clique com botão direito → "Extrair aqui" (precisa do WinRAR ou 7-Zip — grátis em <a href="https://7-zip.org" target="_blank">7-zip.org</a>)<br>
+          <strong>Mac:</strong> Clique duplo no arquivo — extrai automaticamente
+        </div>
+        <p style="margin-top:8px">Ou no terminal:</p>
+        <pre>tar -xzf amaro-finance-v3.tar.gz
+cd amaro-finance</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">9</div>
+      <div class="step-body">
+        <h4>Abrir o terminal dentro da pasta do projeto</h4>
+        <p><strong>Windows:</strong> Abra a pasta <code>amaro-finance</code> no Explorer. Clique na barra de endereço no topo, digite <code>cmd</code> e pressione Enter.</p>
+        <p><strong>Mac:</strong> Abra o Terminal e navegue até a pasta:</p>
+        <pre>cd ~/Downloads/amaro-finance</pre>
+        <p>(ajuste o caminho conforme onde você extraiu)</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">10</div>
+      <div class="step-body">
+        <h4>Instalar as dependências</h4>
+        <p>Com o terminal aberto dentro da pasta <code>amaro-finance</code>, execute:</p>
+        <pre>npm install</pre>
+        <p>Aguarde baixar tudo (1–3 minutos). Vai aparecer muito texto — é normal ✅</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">11</div>
+      <div class="step-body">
+        <h4>Criar o arquivo de variáveis de ambiente ⭐ CRUCIAL</h4>
+        <p>Na pasta <code>amaro-finance</code>, você vai ver um arquivo chamado <code>.env.local.example</code>.</p>
+        <p><strong>Copie</strong> esse arquivo e renomeie a cópia para <code>.env.local</code></p>
+        <div class="alert alert-gold">
+          ⚠️ O arquivo começa com ponto (<code>.</code>). No Windows pode estar oculto — ative "Mostrar itens ocultos" no Explorer.
+        </div>
+        <p>Abra o <code>.env.local</code> com qualquer editor de texto e preencha com os valores do Passo 7:</p>
+        <pre>NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSy...
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=amaro-finance-xxx.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=amaro-finance-xxx
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=amaro-finance-xxx.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
+NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abc123</pre>
+        <p>Salve o arquivo ✅</p>
+        <div class="alert alert-red">
+          🚫 <strong>NUNCA</strong> suba o arquivo <code>.env.local</code> para o GitHub. Ele já está no <code>.gitignore</code> para sua proteção.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">12</div>
+      <div class="step-body">
+        <h4>Testar o site localmente</h4>
+        <p>No terminal, execute:</p>
+        <pre>npm run dev</pre>
+        <p>Abra o navegador em <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></p>
+        <p>Se o site abrir com a landing page do Amaro Finance, está tudo certo! 🎉</p>
+        <div class="alert alert-green">
+          ✅ Crie uma conta de teste, adicione transações e veja se tudo funciona antes de publicar.
+        </div>
+        <p>Para parar o servidor: <code>Ctrl + C</code> no terminal.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 4 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:linear-gradient(135deg,#8A3FFC,#6929C4)">4</div>
+      <div><div class="phase-title">Subir para o GitHub</div><div class="phase-sub">Repositório que será a ponte para o Vercel</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">13</div>
+      <div class="step-body">
+        <h4>Criar conta no GitHub</h4>
+        <p>Acesse <a href="https://github.com" target="_blank">github.com</a> e crie uma conta gratuita (se ainda não tiver).</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">14</div>
+      <div class="step-body">
+        <h4>Criar o repositório</h4>
+        <ol style="padding-left:18px;color:var(--ts);font-size:14px;display:flex;flex-direction:column;gap:6px">
+          <li>Clique no <strong style="color:var(--tp)">+</strong> no canto superior direito → "New repository"</li>
+          <li>Nome: <strong style="color:var(--tp)">amaro-finance</strong></li>
+          <li>Deixe como <strong style="color:var(--tp)">Private</strong> (privado)</li>
+          <li><strong style="color:#FF8080">NÃO</strong> marque nenhuma opção extra (sem README, sem .gitignore)</li>
+          <li>Clique em <strong style="color:var(--tp)">"Create repository"</strong></li>
+          <li>Copie a URL que aparece: <code>https://github.com/SEU-USUARIO/amaro-finance.git</code></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">15</div>
+      <div class="step-body">
+        <h4>Configurar identidade do Git (só na primeira vez)</h4>
+        <p>No terminal, substitua com seu nome e e-mail do GitHub:</p>
+        <pre>git config --global user.name "Seu Nome"
+git config --global user.email "seu@email.com"</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">16</div>
+      <div class="step-body">
+        <h4>Enviar o código para o GitHub</h4>
+        <p>No terminal, dentro da pasta <code>amaro-finance</code>:</p>
+        <pre>git init
+git add .
+git commit -m "feat: Amaro Finance v3 - planos Smart e Pro"
+git branch -M main
+git remote add origin https://github.com/SEU-USUARIO/amaro-finance.git
+git push -u origin main</pre>
+        <div class="alert alert-blue">
+          💡 Na primeira vez que você executar o <code>git push</code>, o terminal vai pedir seu usuário e senha do GitHub.<br><br>
+          <strong>Atenção:</strong> O GitHub não aceita mais senha — você precisa de um <strong>Token</strong>. Veja como criar: Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token. Marque "repo" e copie o token gerado. Use esse token no lugar da senha.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 5 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:linear-gradient(135deg,#FF6B6B,#CC0000)">5</div>
+      <div><div class="phase-title">Deploy no Vercel</div><div class="phase-sub">Site no ar em menos de 5 minutos</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">17</div>
+      <div class="step-body">
+        <h4>Criar conta no Vercel</h4>
+        <p>Acesse <a href="https://vercel.com" target="_blank">vercel.com</a> e clique em <strong>"Sign up"</strong> → <strong>"Continue with GitHub"</strong>. Autorize o Vercel a acessar sua conta GitHub.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">18</div>
+      <div class="step-body">
+        <h4>Importar o projeto</h4>
+        <ol style="padding-left:18px;color:var(--ts);font-size:14px;display:flex;flex-direction:column;gap:6px">
+          <li>No dashboard do Vercel, clique em <strong style="color:var(--tp)">"Add New Project"</strong></li>
+          <li>Encontre o repositório <strong style="color:var(--tp)">amaro-finance</strong></li>
+          <li>Clique em <strong style="color:var(--tp)">"Import"</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">19</div>
+      <div class="step-body">
+        <h4>Adicionar as variáveis de ambiente ⭐ CRUCIAL</h4>
+        <p>Antes de clicar em Deploy, role até <strong>"Environment Variables"</strong> e adicione as 6 variáveis uma por vez:</p>
+        <table class="env-table">
+          <thead><tr><th>Nome (exato)</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td>NEXT_PUBLIC_FIREBASE_API_KEY</td><td>Seu apiKey do Firebase</td></tr>
+            <tr><td>NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN</td><td>Seu authDomain do Firebase</td></tr>
+            <tr><td>NEXT_PUBLIC_FIREBASE_PROJECT_ID</td><td>Seu projectId do Firebase</td></tr>
+            <tr><td>NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET</td><td>Seu storageBucket</td></tr>
+            <tr><td>NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID</td><td>Seu messagingSenderId</td></tr>
+            <tr><td>NEXT_PUBLIC_FIREBASE_APP_ID</td><td>Seu appId</td></tr>
+          </tbody>
+        </table>
+        <div class="alert alert-red">
+          ⚠️ Os nomes devem ser exatamente iguais — incluindo as letras maiúsculas e o prefixo <code>NEXT_PUBLIC_</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">20</div>
+      <div class="step-body">
+        <h4>Fazer o Deploy!</h4>
+        <p>Clique em <strong>"Deploy"</strong> e aguarde 1–3 minutos. O Vercel vai compilar e publicar automaticamente.</p>
+        <p>Quando terminar, você receberá uma URL pública como:</p>
+        <pre>https://amaro-finance-abc123.vercel.app</pre>
+        <div class="alert alert-green">
+          🎉 <strong>Parabéns! Seu site está no ar!</strong> Compartilhe essa URL com quem quiser.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 6 - DOMÍNIO -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num" style="background:linear-gradient(135deg,#45B7D1,#2196A0)">6</div>
+      <div><div class="phase-title">Domínio personalizado (opcional)</div><div class="phase-sub">Configurar amarofinance.com.br em vez da URL do Vercel</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">21</div>
+      <div class="step-body">
+        <h4>Registrar o domínio</h4>
+        <p>Registre o domínio no <a href="https://registro.br" target="_blank">registro.br</a> (domínios .com.br, ~R$ 40/ano) ou no <a href="https://namecheap.com" target="_blank">namecheap.com</a> (domínios .com, ~R$ 50/ano).</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">22</div>
+      <div class="step-body">
+        <h4>Conectar no Vercel</h4>
+        <ol style="padding-left:18px;color:var(--ts);font-size:14px;display:flex;flex-direction:column;gap:6px">
+          <li>No dashboard do Vercel, abra seu projeto → <strong style="color:var(--tp)">Settings → Domains</strong></li>
+          <li>Digite seu domínio (ex: <code>amarofinance.com.br</code>) e clique em <strong style="color:var(--tp)">"Add"</strong></li>
+          <li>O Vercel mostrará os registros DNS para configurar no seu registrador</li>
+          <li>No painel do registro.br, adicione os registros CNAME/A que o Vercel indicar</li>
+          <li>Aguarde até 24h para propagar (geralmente &lt; 1h)</li>
+        </ol>
+        <div class="alert alert-blue">
+          💡 O Vercel gera SSL (https://) automaticamente e grátis!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPDATES FUTUROS -->
+  <div style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:24px 26px;margin-bottom:32px">
+    <h2 style="font-size:17px;margin-bottom:14px">🔄 Como atualizar o site depois</h2>
+    <p style="color:var(--ts);font-size:14px;margin-bottom:12px">Sempre que fizer alterações no código e quiser publicar:</p>
+    <pre>git add .
+git commit -m "descrição do que mudou"
+git push</pre>
+    <p style="color:var(--ts);font-size:14px;margin-top:10px">O Vercel detecta o push automaticamente e refaz o deploy em ~2 minutos. 🚀</p>
+  </div>
+
+  <!-- PROBLEMAS COMUNS -->
+  <div style="background:rgba(255,107,107,0.05);border:1px solid rgba(255,107,107,0.2);border-radius:18px;padding:24px 26px;margin-bottom:32px">
+    <h2 style="font-size:17px;margin-bottom:16px;color:#FF8080">🔧 Problemas comuns</h2>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <div style="font-weight:600;margin-bottom:4px;font-size:14px">❌ "node: command not found"</div>
+        <div style="color:var(--ts);font-size:13px">O Node.js não foi instalado corretamente. Reinstale do nodejs.org e feche/abra o terminal.</div>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:4px;font-size:14px">❌ Site abre mas não consigo criar conta</div>
+        <div style="color:var(--ts);font-size:13px">Verifique se o Firebase Authentication está ativado (Passo 4) e se as variáveis de ambiente estão corretas no Vercel (Passo 19).</div>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:4px;font-size:14px">❌ "Permission denied" no git push</div>
+        <div style="color:var(--ts);font-size:13px">Use um Personal Access Token do GitHub no lugar da senha (GitHub → Settings → Developer settings → Personal access tokens).</div>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:4px;font-size:14px">❌ Build falhou no Vercel</div>
+        <div style="color:var(--ts);font-size:13px">Acesse o log do build no Vercel e veja o erro. Geralmente é variável de ambiente faltando ou com nome errado.</div>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:4px;font-size:14px">❌ Transações não salvam</div>
+        <div style="color:var(--ts);font-size:13px">Configure as regras do Firestore exatamente como no Passo 6 e clique em "Publicar".</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CHECKLIST -->
+  <div style="background:rgba(0,200,150,0.06);border:1px solid rgba(0,200,150,0.2);border-radius:18px;padding:24px 26px">
+    <h2 style="font-size:17px;margin-bottom:16px;color:var(--em)">✅ Checklist final</h2>
+    <ul class="checklist">
+      <li>Node.js instalado e funcionando (<code>node -v</code>)</li>
+      <li>Git instalado (<code>git --version</code>)</li>
+      <li>Firebase criado com Authentication ativado</li>
+      <li>Firestore criado com as regras de segurança publicadas</li>
+      <li>Credenciais do Firebase copiadas</li>
+      <li>Arquivo <code>.env.local</code> criado e preenchido</li>
+      <li><code>npm install</code> executado com sucesso</li>
+      <li>Site testado localmente em <code>localhost:3000</code></li>
+      <li>Código enviado para o GitHub</li>
+      <li>Variáveis de ambiente adicionadas no Vercel</li>
+      <li>Deploy realizado com sucesso no Vercel</li>
+      <li>Site acessível pela URL pública 🎉</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center;margin-top:40px;color:var(--tm);font-size:13px">
+    © 2026 Amaro Finance · Qualquer dúvida, revise este guia do passo onde parou.
+  </div>
+</div>
+</body>
+</html>
